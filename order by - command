@@ -1,0 +1,64 @@
+<h1> What is ORDER BY in MySQL? </h1>
+
+<h3>ORDER BY is used to sort the result of a query in a specific order.
+
+👉 It arranges data in ascending or descending order.
+Ascending order means arranging data from small to big.</h3>
+
+Examples:
+
+Numbers: 1, 2, 3, 4, 5
+
+Age: 18 → 25 → 40
+
+Names (A–Z): A, B, C, D
+
+Dates: Oldest → Newest
+
+In MySQL:
+ORDER BY age ASC;
+
+
+✔ ASC = Ascending
+✔ This is the default order
+✅ What is Descending Order?
+
+👉 Descending order means arranging data from big to small.
+
+Examples:
+
+Numbers: 5, 4, 3, 2, 1
+
+Age: 40 → 25 → 18
+
+Names (Z–A): Z, Y, X
+
+Dates: Newest → Oldest
+
+In MySQL:
+ORDER BY age DESC;
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+✅ What ACTUALLY happens with ORDER BY
+
+👉 MySQL sorts the ENTIRE rows,
+👉 but it DECIDES the order using the one column you mention.
+
+🧠 Think like this (real-life example)
+
+Imagine a list of students:
+
+Name	Age	Marks
+A	    22	 80
+B	    20	 90
+C	    25	 70
+
+Now you say:
+
+“Arrange students by Age”
+
+So the order becomes:
+
+Name	Age	Marks
+B	    20	90
+A     22	80
+C	    25	70
