@@ -70,3 +70,56 @@ Result: 2 ✅ (counts only 23 and 25, ignores NULL)
 If your table has other columns (like name, phone, id) it does not matter for COUNT(column_name).
 
 Only COUNT(*) counts all rows, and COUNT(column_name) counts only non-NULL values in that column.
+
+if dont use as here then the what is the output 
+
+Ah! Good question. Let’s clarify carefully.
+
+If you don’t use AS in:
+
+SELECT COUNT(m.match_id) AS no_of_matches
+
+
+and write:
+
+SELECT COUNT(m.match_id)
+
+1️⃣ What happens?
+
+SQL will still compute the count correctly.
+
+But the column name in the output will not be no_of_matches.
+
+It will usually show as something like:
+
+COUNT(m.match_id)
+2
+
+The exact default name can vary slightly depending on the database (MySQL, SQL Server, PostgreSQL), but generally it uses the expression itself as the column name.
+
+2️⃣ Why use AS then?
+
+Makes the output readable and meaningful.
+
+Especially helpful if you are using the result in reports, or joining it with another query.
+
+Example:
+
+SELECT COUNT(m.match_id)
+FROM matches m;
+
+
+Output:
+
+COUNT(m.match_id)
+5
+SELECT COUNT(m.match_id) AS no_of_matches
+FROM matches m;
+
+
+Output:
+
+no_of_matches
+5
+
+✅ Cleaner and easier to understand.
